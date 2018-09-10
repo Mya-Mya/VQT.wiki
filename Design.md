@@ -1,10 +1,10 @@
-## Vector Q Table Data Format
+# Vector Q Table Data Format
 Each row has folowwing data;
 1. Situation Vector
 2. Logs (Action Vectors and Reward for each)
 3. Decided Action Vector
 
-## How VQT Works
+# How VQT Works
 When a Situation Vector is entered into VQT, VQT looks for row that has similar Situation Vector, and outputs Decided Action Vector of the row.
 
 # Pseudo Code
@@ -33,7 +33,7 @@ Client need to make Reward, New Situation Vector and remember the Action Vector 
 3. Declare **Reward**
 4. Declare **Action Vector**
 
-5. Look for the row that has Situation Vector similar to the **New Situation Vector**, and find the **Maxim Reward** from its Logs. <-What is called an Argmax.
+5. Look for the row that has Situation Vector similar to the **New Situation Vector**, and find the _Maxim Reward_ from its Logs. <-What is called an Argmax.
 
 6. With the probably of 99%, look for _the row_ that has Situation Vector similar to the **Previous Situation Vector**.
 7.  With the probably of 90%, look for _the Log_ that has Action Vector similar to the **Action Vector** from the row's Logs.
