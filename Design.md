@@ -42,3 +42,5 @@ Client need to make Reward, New Situation Vector and remember the Action Vector 
 11. Otherwise(6.) Create new row in VQT. Register the **Previous Situation Vector**, Log(**Action Vector** and the reward using 8.).
 
 ## How is Decided Action decided
+1. For each row
+2. Look for the Log that has maxim reward. The Action Vector is to be the Decided Action Vector. 
