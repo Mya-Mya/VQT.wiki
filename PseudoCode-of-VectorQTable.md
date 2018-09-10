@@ -1,4 +1,4 @@
-# Overall
+# Overall__
 VQT is nearly normal Q Table, but differing in the following points.
 1. VQT keeps Situation and Action data as a vector (arrangement with specified number of elements).
 2. Initially, VQT does'nt have any rows. VQT acquire rows through studying.
@@ -18,11 +18,11 @@ Client need to make situation data into vector.
 
 ***
 
-Declare __Currently Situation Vector__
+1. Declare _Currently Situation Vector_
 
-Look for the row that has Situation Vector similar to the __Currently Situation Vector__.
-Return the Decided Action of the row.
-If VQT does'nt have any rows, return null.
+2. Look for the row that has Situation Vector similar to the _Currently Situation Vector_.
+3. Return the Decided Action of the row.
+4. If VQT does'nt have any rows, return null.
 
 ***
 
@@ -33,14 +33,15 @@ Client need to make Reward, New Situation Vector and remember the Action Vector 
 
 ***
 
-Declare __New Situation Vector__
-Declare __Previous Situation Vector__
-Declare __Reward__
-Declare __Action Vector__
+1. Declare _New Situation Vector_
+2. Declare _Previous Situation Vector_
+3. Declare _Reward_
+4. Declare _Action Vector_
 
-Look for the row that has Situation Vector similar to the __New Situation Vector__, and find the **Maxim Reward** from its Logs. <-What is called an Argmax.
+5. Look for the row that has Situation Vector similar to the _New Situation Vector_, and find the **Maxim Reward** from its Logs. <-What is called an Argmax.
 
-With the probably of 99%, look for the row that has Situation Vector similar to the __Previous Situation Vector__.
-  With the probably of 90%, look for the Log that has Action Vector similar to the __Action Vector__ from the row's Logs.
-  Update the Reward of the Log;
-  Reward of the Log = the one + 0.5 * (__Reward__ + **Maxim Reward** - the one) <- 0.5 is what is called a Learning Rate or an Alpha.
+6. With the probably of 99%, look for the row that has Situation Vector similar to the _Previous Situation Vector_.
+7.  With the probably of 90%, look for the Log that has Action Vector similar to the _Action Vector_ from the row's Logs.
+8.  Update the Reward of the Log;
+9.  Reward of the Log = the one + 0.5 * (_Reward_ + **Maxim Reward** - the one) <- 0.5 is what is called a Learning Rate or an Alpha.
+10. Otherwise(7.) ...
