@@ -1,42 +1,41 @@
 # Vector Q Table データ形式
 各行は以下の要素を持つ;
 1. 状態ベクトルs
-2. 行動記録(行動a,報酬rの組が複数)
-3. 決定行動a
+2. 行動記録(行動ベクトルa,報酬r の組が複数)
+3. 決定行動ベクトルa
 
 # Pseudo Code
 ## 状態を入力し行動を出力する
-実行側は観測した状態をどうにかしてベクトル化する必要がある。
+実行側はエージェントの観測した状態をどうにかしてベクトル化する必要がある。
 
 ***
 
 1. 今の状態*St*を受け取る
 2. **St** に近い状態ベクトルを持つ行を探す
-3. その行が持つ決定行動を返す
+3. その行が持つ決定行動ベクトルを返す
 4. VQTが行を一つも持っていない場合はnullを返す。
 
 ***
 
-Client need to read returned Action Vector or decide action randomly where necessary so that the client can work.
+実行側は返ってきた行動ベクトルを読み、エージェントの行動に移す必要がある。
+## 学習
 
-## Study
-Client need to make Reward, New Situation Vector and remember the Action Vector that the client actually did.
+1. 新しい状態ベクトル**Snew**, 行動を起こす前の状態ベクトル**Sprv**, 報酬**Reward**, 実際にエージェントが実行した行動ベクトル**Action**を受け取る。
+2. **Snew**に近い状態ベクトルを持つ行を探し、その行の行動記録から最も数値の大きい報酬rを探し、_MaxR_とする。これはQ学習でいうargmaxQ(ts+1,p)にあたる部分になる。
 
-***
+* a - 99%の確率で以下を実行
+1. **Sprv**に近い状態ベクトルを持つ行を探し、その行を_TheRow_とする。
+* b - 90%の確率で以下を実行
+1. _TheRow_の行動記録の中から、**Action**に近い行動ベクトルを持つ組を探す。
+2. その組の報酬rを**Reward**を使って更新する。報酬更新式(その組の報酬r, **Reward**)という処理(以下参照)。
+* b - 残り10%の確率で以下を実行
+1. _TheRow_の行動記録に新しく**Action**, **Reward**の組を登録する。報酬更新式(0, **Reward**)という処理。
+* a - 残り1%の確率で以下を実行
+1. VQTに新しく行を作る。状態ベクトルsには**Sprv**を、行動記録には**Action**, **Reward**の組を登録する。報酬更新式(0, **Reward**)という処理。
 
-1. Declare **New Situation Vector**
-2. Declare **Previous Situation Vector**
-3. Declare **Reward**
-4. Declare **Action Vector**
-
-5. Look for the row that has Situation Vector similar to the **New Situation Vector**, and find the _Maxim Reward_ from its Logs. <-What is called an Argmax.
-
-6. With the probably of 99%, look for _the row_ that has Situation Vector similar to the **Previous Situation Vector**.
-7.  With the probably of 90%, look for _the Log_ that has Action Vector similar to the **Action Vector** from the row's Logs.
-8.  Update the Reward of _the Log_; Reward of the Log = the one + 0.5 * (**Reward** + _Maxim Reward_ - the one) <- What is called Q-Learning
-10. Otherwise(7.) Create new Log in _the row_. Register the **Action Vector** and the reward using 8..
-11. Otherwise(6.) Create new row in VQT. Register the **Previous Situation Vector**, Log(**Action Vector** and the reward using 8.).
-
-## How is Decided Action decided
-1. For each row
-2. Look for the Log that has maxim reward. The Action Vector is to be the Decided Action Vector. 
+### 報酬更新式(Rorg, Rnew)
+* Rorg = 元々あり、更新対象となる報酬値.
+* Rnew = 外部から受けた新しい報酬値情報.
+* ALPHA = 学習率. いつもは0.5くらい.
+**Rorg ← Rorg + ALPHA * ( Rnew + _MaxR_ - Rorg)**<br>
+この式はほぼQ学習法と同じ。
