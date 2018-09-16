@@ -1,23 +1,19 @@
-# Vector Q Table Data Format
-Each row has folowwing data;
-1. Situation Vector
-2. Logs (Action Vectors and Reward for each)
-3. Decided Action Vector
-
-# How VQT Works
-When a Situation Vector is entered into VQT, VQT looks for row that has similar Situation Vector, and outputs Decided Action Vector of the row.
+# Vector Q Table データ形式
+各行は以下の要素を持つ;
+1. 状態ベクトルs
+2. 行動記録(行動a,報酬rの組が複数)
+3. 決定行動a
 
 # Pseudo Code
-## Decide Action
-Client need to make situation data into vector.
+## 状態を入力し行動を出力する
+実行側は観測した状態をどうにかしてベクトル化する必要がある。
 
 ***
 
-1. Declare **Currently Situation Vector**
-
-2. Look for the row that has Situation Vector similar to the **Currently Situation Vector**.
-3. Return the Decided Action of the row.
-4. If VQT does'nt have any rows, return null.
+1. 今の状態*St*を受け取る
+2. **St** に近い状態ベクトルを持つ行を探す
+3. その行が持つ決定行動を返す
+4. VQTが行を一つも持っていない場合はnullを返す。
 
 ***
 
